@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jutastat Evolve – AI CCMA Preview | The AI Shop</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; background: #f0f4f8; color: #333; }
+  .demo-nav { background: #1a1a2e; padding: 0 24px; display: flex; align-items: center; height: 56px; gap: 0; border-bottom: 3px solid #0070b8; position: sticky; top: 0; z-index: 9999; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+  .demo-label { color: #93c5fd; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin-right: 24px; white-space: nowrap; border-right: 1px solid #334155; padding-right: 24px; }
+  .demo-label span { color: white; font-size: 13px; display: block; letter-spacing: 0; text-transform: none; margin-top: 1px; }
+  .demo-tabs { display: flex; gap: 0; height: 56px; }
+  .demo-tab { padding: 0 22px; height: 56px; display: flex; align-items: center; gap: 8px; cursor: pointer; color: #94a3b8; font-size: 13px; font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -3px; transition: all 0.2s; white-space: nowrap; user-select: none; }
+  .demo-tab:hover { color: #e2e8f0; background: rgba(255,255,255,0.05); }
+  .demo-tab.active { color: white; border-bottom-color: #22c55e; }
+  .demo-tab .tnum { width: 22px; height: 22px; border-radius: 50%; background: #334155; color: #94a3b8; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .demo-tab.active .tnum { background: #22c55e; color: white; }
+  .demo-badge { margin-left: auto; color: #64748b; font-size: 11px; }
+  .demo-badge strong { color: #93c5fd; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .ev-header { background: linear-gradient(135deg, #003366 0%, #005a9e 50%, #0082c8 100%); padding: 0 20px; display: flex; align-items: center; height: 70px; gap: 20px; }
+  .ev-logo { color: white; font-size: 22px; font-weight: 900; letter-spacing: 1px; line-height: 1.1; }
+  .ev-logo span { display: block; font-size: 16px; font-weight: 700; color: #7dd4f8; }
+  .ev-search { flex: 1; max-width: 600px; display: flex; align-items: center; background: white; border-radius: 4px; overflow: hidden; }
+  .ev-scope { padding: 8px 12px; background: #e8e8e8; border-right: 1px solid #ccc; font-size: 13px; white-space: nowrap; }
+  .ev-sinput { flex: 1; border: none; padding: 8px 12px; font-size: 13px; outline: none; }
+  .ev-sbtn { background: #0070b8; border: none; padding: 8px 14px; cursor: pointer; color: white; }
+  .ev-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+  .ev-global { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 12px; color: white; font-size: 12px; }
+  .ev-dot { width: 10px; height: 10px; border-radius: 50%; background: #ccc; }
+  .ev-nav { background: white; border-bottom: 1px solid #ddd; display: flex; align-items: center; padding: 0 20px; height: 42px; }
+  .ev-nav-idx { padding: 0 16px 0 0; font-size: 12px; color: #555; border-right: 1px solid #ddd; margin-right: 8px; }
+  .ev-nav a { padding: 0 13px; height: 42px; display: flex; align-items: center; text-decoration: none; color: #444; font-size: 13px; font-weight: 500; border-bottom: 3px solid transparent; }
+  .ev-nav a:hover { color: #0070b8; }
+  .ev-nav a.active { color: #0070b8; border-bottom-color: #0070b8; font-weight: 600; }
+  .ev-nav-r { margin-left: auto; display: flex; }
+</style>
+<style>
+/* === TAB 1 STYLES === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; background: #f5f5f5; color: #333; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #003366 0%, #005a9e 50%, #0082c8 100%);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    height: 70px;
+    gap: 20px;
+  }
+  .logo { color: white; font-size: 22px; font-weight: 900; letter-spacing: 1px; line-height: 1.1; }
+  .logo span { display: block; font-size: 16px; font-weight: 700; color: #7dd4f8; }
+  .search-bar {
+    flex: 1; max-width: 600px; display: flex; align-items: center;
+    background: white; border-radius: 4px; overflow: hidden;
+  }
+  .search-scope {
+    padding: 8px 12px; background: #e8e8e8; border-right: 1px solid #ccc;
+    font-size: 13px; color: #333; display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .search-scope select { border: none; background: transparent; font-size: 13px; cursor: pointer; }
+  .search-input { flex: 1; border: none; padding: 8px 12px; font-size: 13px; outline: none; }
+  .search-btn { background: #0070b8; border: none; padding: 8px 14px; cursor: pointer; color: white; }
+  .header-icons { margin-left: auto; display: flex; gap: 16px; color: white; font-size: 18px; }
+  .global-badge {
+    display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 4px 12px; color: white; font-size: 12px;
+  }
+  .global-dot { width: 10px; height: 10px; border-radius: 50%; background: #ccc; }
+
+  /* NAV */
+  .nav {
+    background: white; border-bottom: 1px solid #ddd;
+    display: flex; align-items: center; padding: 0 20px; height: 42px; gap: 0;
+  }
+  .nav-index { padding: 0 16px 0 0; font-size: 12px; color: #555; display: flex; align-items: center; gap: 6px; border-right: 1px solid #ddd; margin-right: 8px; }
+  .nav a {
+    padding: 0 16px; height: 42px; display: flex; align-items: center;
+    text-decoration: none; color: #444; font-size: 13px; font-weight: 500;
+    border-bottom: 3px solid transparent; transition: all 0.2s;
+  }
+  .nav a:hover { color: #0070b8; }
+  .nav a.active { color: #0070b8; border-bottom-color: #0070b8; font-weight: 600; }
+  .nav-right { margin-left: auto; display: flex; gap: 0; }
+
+  /* LAYOUT */
+  .layout { display: flex; height: calc(100vh - 112px); }
+
+  /* LEFT PANEL */
+  .filter-panel {
+    width: 260px; min-width: 260px; background: white; border-right: 1px solid #ddd;
+    overflow-y: auto; padding: 16px 0;
+  }
+  .filter-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 16px 12px; font-weight: 600; font-size: 13px; color: #333;
+  }
+  .filter-close { color: #666; cursor: pointer; font-size: 16px; }
+  .filter-section { border-top: 1px solid #eee; }
+  .filter-section-header {
+    padding: 10px 16px; font-size: 11px; font-weight: 700; color: #555;
+    text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    background: #fafafa;
+  }
+  .filter-item {
+    padding: 5px 16px 5px 28px; display: flex; justify-content: space-between;
+    align-items: center; cursor: pointer; font-size: 12px;
+  }
+  .filter-item:hover { background: #f0f7ff; }
+  .filter-item input { margin-right: 8px; }
+  .filter-count { color: #888; font-size: 11px; }
+  .show-more { padding: 6px 16px 6px 28px; color: #0070b8; font-size: 11px; cursor: pointer; }
+
+  /* NEW: AI Filter highlight */
+  .filter-item.ai-new { background: #f0fff4; }
+  .filter-item.ai-new .filter-label { color: #1a7a3a; font-weight: 600; }
+  .ai-badge-small {
+    background: linear-gradient(135deg, #1a7a3a, #2ea84d);
+    color: white; font-size: 9px; font-weight: 700; padding: 1px 5px;
+    border-radius: 8px; letter-spacing: 0.3px;
+  }
+
+  /* CENTRE PANEL */
+  .results-panel {
+    flex: 1; background: white; border-right: 1px solid #ddd; overflow-y: auto;
+  }
+  .results-header {
+    padding: 12px 16px; border-bottom: 1px solid #eee;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .filter-icon { color: #888; font-size: 16px; }
+  .results-count { font-size: 18px; font-weight: 600; color: #333; }
+  .results-actions { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+  .copy-link { color: #0070b8; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+
+  .results-toolbar {
+    padding: 8px 16px; border-bottom: 1px solid #eee; background: #fafafa;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .results-toolbar input[type=checkbox] { margin-right: 6px; }
+  .item-count { font-size: 12px; color: #555; flex: 1; }
+  .sort-btn {
+    background: #0070b8; color: white; border: none; padding: 5px 12px;
+    border-radius: 4px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 6px;
+  }
+
+  /* RESULT CARD */
+  .result-card {
+    padding: 14px 16px; border-bottom: 1px solid #eee; display: flex; gap: 12px;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .result-card:hover { background: #f8fbff; }
+  .result-card.selected { background: #e8f2ff; border-left: 3px solid #0070b8; }
+  .result-card input[type=checkbox] { margin-top: 4px; flex-shrink: 0; }
+  .result-badge {
+    width: 38px; height: 38px; border-radius: 50%; border: 2px solid #0070b8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #0070b8; flex-shrink: 0;
+  }
+  /* NEW: CCMA badge */
+  .result-badge.ccma {
+    border-color: #1a7a3a; color: #1a7a3a;
+    background: linear-gradient(135deg, #f0fff4, #dcfce7);
+  }
+  .result-content { flex: 1; }
+  .result-title { color: #0070b8; font-size: 13px; font-weight: 600; margin-bottom: 4px; line-height: 1.4; }
+  .result-title:hover { text-decoration: underline; }
+  .result-excerpt { font-size: 12px; color: #555; line-height: 1.5; margin-bottom: 6px; }
+  .result-meta { font-size: 11px; color: #444; line-height: 1.8; }
+  .result-meta strong { color: #333; }
+
+  /* NEW: AI enrichment tags on result cards */
+  .ai-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .ai-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .ai-tag.principle { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .ai-tag.outcome { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+  .ai-tag.outcome.unfair { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+  .ai-tag.sentiment-emp { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+  .ai-tag.sentiment-emp-unfav { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .ai-tag.statute { background: #faf5ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+  .ai-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* NEW: AI Banner */
+  .ai-banner {
+    margin: 12px 16px; padding: 10px 14px;
+    background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+    border: 1px solid #86efac; border-radius: 6px;
+    display: flex; align-items: center; gap: 10px; font-size: 12px; color: #166534;
+  }
+  .ai-banner-icon { font-size: 16px; }
+  .ai-banner strong { font-weight: 700; }
+
+  /* RIGHT PANEL */
+  .detail-panel {
+    width: 320px; min-width: 320px; background: white; overflow-y: auto; padding: 16px;
+  }
+  .detail-info {
+    background: #e8f4fd; border: 1px solid #b8d8f0; border-radius: 6px;
+    padding: 12px; display: flex; gap: 10px; align-items: flex-start;
+    font-size: 12px; color: #1a5276; margin-bottom: 12px;
+  }
+  .detail-info-icon { font-size: 16px; color: #2980b9; margin-top: 1px; }
+  .ai-insight-box {
+    border: 1px solid #86efac; border-radius: 6px; overflow: hidden; margin-bottom: 12px;
+  }
+  .ai-insight-header {
+    background: linear-gradient(135deg, #1a7a3a, #2ea84d);
+    color: white; padding: 8px 12px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;
+  }
+  .ai-insight-body { padding: 12px; background: #f0fdf4; font-size: 11px; color: #166534; line-height: 1.6; }
+  .stat-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .stat-label { color: #555; }
+  .stat-value { font-weight: 700; color: #1a5276; }
+/* === TAB 2 STYLES === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; background: #f5f5f5; color: #333; }
+
+  .header {
+    background: linear-gradient(135deg, #003366 0%, #005a9e 50%, #0082c8 100%);
+    padding: 0 20px; display: flex; align-items: center; height: 70px; gap: 20px;
+  }
+  .logo { color: white; font-size: 22px; font-weight: 900; letter-spacing: 1px; line-height: 1.1; }
+  .logo span { display: block; font-size: 16px; font-weight: 700; color: #7dd4f8; }
+  .search-bar { flex: 1; max-width: 600px; display: flex; align-items: center; background: white; border-radius: 4px; overflow: hidden; }
+  .search-scope { padding: 8px 12px; background: #e8e8e8; border-right: 1px solid #ccc; font-size: 13px; color: #333; white-space: nowrap; }
+  .search-input { flex: 1; border: none; padding: 8px 12px; font-size: 13px; outline: none; }
+  .search-btn { background: #0070b8; border: none; padding: 8px 14px; cursor: pointer; color: white; }
+  .header-icons { margin-left: auto; display: flex; gap: 16px; color: white; }
+  .global-badge { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 12px; color: white; font-size: 12px; }
+  .global-dot { width: 10px; height: 10px; border-radius: 50%; background: #ccc; }
+
+  .nav { background: white; border-bottom: 1px solid #ddd; display: flex; align-items: center; padding: 0 20px; height: 42px; }
+  .nav-index { padding: 0 16px 0 0; font-size: 12px; color: #555; border-right: 1px solid #ddd; margin-right: 8px; }
+  .nav a { padding: 0 16px; height: 42px; display: flex; align-items: center; text-decoration: none; color: #444; font-size: 13px; font-weight: 500; border-bottom: 3px solid transparent; }
+  .nav a:hover { color: #0070b8; }
+  .nav a.active { color: #0070b8; border-bottom-color: #0070b8; font-weight: 600; }
+  .nav-right { margin-left: auto; display: flex; }
+
+  .layout { display: flex; height: calc(100vh - 112px); }
+
+  /* NARROW LEFT - breadcrumb/back list */
+  .back-panel {
+    width: 260px; min-width: 260px; background: white; border-right: 1px solid #ddd;
+    overflow-y: auto;
+  }
+  .back-header { padding: 12px 16px; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #0070b8; cursor: pointer; }
+  .result-mini { padding: 10px 14px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 12px; }
+  .result-mini:hover { background: #f8fbff; }
+  .result-mini.active { background: #e8f2ff; border-left: 3px solid #0070b8; }
+  .result-mini-title { color: #0070b8; font-weight: 600; margin-bottom: 3px; }
+  .result-mini-meta { color: #777; font-size: 11px; }
+  .result-mini-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+  .mini-tag { font-size: 9px; padding: 1px 6px; border-radius: 8px; }
+  .mini-tag.unfair { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+  .mini-tag.fair { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+  .mini-tag.default { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+  /* DOCUMENT PANEL */
+  .doc-panel { flex: 1; background: #fff; overflow-y: auto; border-right: 1px solid #ddd; }
+  .doc-toolbar {
+    padding: 10px 20px; border-bottom: 1px solid #eee; background: #fafafa;
+    display: flex; align-items: center; gap: 12px; font-size: 12px; color: #555;
+  }
+  .doc-toolbar button { background: none; border: 1px solid #ccc; padding: 4px 10px; border-radius: 3px; cursor: pointer; font-size: 11px; color: #555; }
+  .doc-toolbar button:hover { background: #f0f0f0; }
+  .doc-toolbar-right { margin-left: auto; display: flex; gap: 8px; }
+  .doc-body { padding: 28px 40px; max-width: 720px; margin: 0 auto; }
+  .doc-header-section { text-align: center; border: 1px solid #ccc; padding: 20px; margin-bottom: 24px; background: #fafafa; }
+  .doc-org { font-size: 11px; color: #555; margin-bottom: 4px; }
+  .doc-title-main { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px; }
+  .doc-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; font-size: 12px; margin-top: 12px; }
+  .doc-meta-item strong { color: #333; }
+  .doc-section-title { font-weight: 700; font-size: 13px; margin: 20px 0 8px; text-transform: uppercase; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .doc-para { font-size: 13px; line-height: 1.7; color: #333; margin-bottom: 12px; }
+  .doc-award-box { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 6px; padding: 16px; margin: 16px 0; }
+  .doc-award-title { font-weight: 700; color: #92400e; margin-bottom: 8px; }
+  .doc-award-item { font-size: 13px; color: #78350f; line-height: 1.8; }
+  .doc-sig { margin-top: 28px; font-size: 12px; color: #555; }
+
+  /* AI ANALYSIS PANEL (RIGHT) */
+  .ai-panel {
+    width: 340px; min-width: 340px; background: white; overflow-y: auto;
+  }
+  .ai-panel-header {
+    background: linear-gradient(135deg, #003366, #0070b8);
+    color: white; padding: 14px 16px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px;
+  }
+  .ai-panel-header span { font-size: 16px; }
+  .ai-section { border-bottom: 1px solid #e5e7eb; padding: 14px 16px; }
+  .ai-section-title {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+    color: #6b7280; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .ai-section-title::before { content: ''; width: 3px; height: 12px; background: #0070b8; border-radius: 2px; display: inline-block; }
+
+  /* Outcome badge */
+  .outcome-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .outcome-badge.unfair-both { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+  .outcome-badge.fair { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+
+  /* Sentiment meter */
+  .sentiment-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .sentiment-label { font-size: 11px; color: #555; width: 60px; text-align: right; flex-shrink: 0; }
+  .sentiment-bar { flex: 1; height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+  .sentiment-fill { height: 100%; border-radius: 4px; }
+  .sentiment-fill.emp { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .sentiment-fill.neutral { background: linear-gradient(90deg, #6b7280, #9ca3af); }
+  .sentiment-fill.er { background: linear-gradient(90deg, #dc2626, #f87171); }
+  .sentiment-pct { font-size: 11px; font-weight: 700; width: 32px; text-align: right; }
+
+  /* Principle pills */
+  .principle-list { display: flex; flex-direction: column; gap: 6px; }
+  .principle-item {
+    display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px;
+    background: #f8faff; border: 1px solid #e0e7ff; border-radius: 6px;
+  }
+  .principle-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .principle-text { font-size: 11px; color: #333; line-height: 1.5; }
+  .principle-text strong { color: #1d4ed8; display: block; margin-bottom: 1px; }
+
+  /* Cross-ref list */
+  .xref-item {
+    padding: 7px 10px; background: #fafafa; border: 1px solid #e5e7eb;
+    border-radius: 5px; margin-bottom: 6px; font-size: 11px;
+  }
+  .xref-item a { color: #0070b8; font-weight: 600; text-decoration: none; }
+  .xref-item a:hover { text-decoration: underline; }
+  .xref-type { font-size: 9px; background: #eff6ff; color: #1d4ed8; padding: 1px 6px; border-radius: 8px; margin-left: 6px; }
+  .xref-desc { color: #666; margin-top: 2px; }
+
+  /* Headnote */
+  .headnote-box {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px;
+    padding: 12px; font-size: 12px; line-height: 1.7; color: #1c1917;
+  }
+  .headnote-box .hn-label { font-size: 10px; font-weight: 700; color: #92400e; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+
+  /* Similar cases */
+  .similar-case { padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 5px; margin-bottom: 6px; }
+  .similar-case-title { color: #0070b8; font-size: 11px; font-weight: 600; }
+  .similar-case-meta { color: #888; font-size: 10px; margin-top: 2px; }
+  .similarity-score { float: right; font-size: 10px; font-weight: 700; color: #0070b8; }
+/* === TAB 3 STYLES === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; background: #f5f5f5; color: #333; }
+
+  .header {
+    background: linear-gradient(135deg, #003366 0%, #005a9e 50%, #0082c8 100%);
+    padding: 0 20px; display: flex; align-items: center; height: 70px; gap: 20px;
+  }
+  .logo { color: white; font-size: 22px; font-weight: 900; letter-spacing: 1px; line-height: 1.1; }
+  .logo span { display: block; font-size: 16px; font-weight: 700; color: #7dd4f8; }
+  .search-bar { flex: 1; max-width: 600px; display: flex; align-items: center; background: white; border-radius: 4px; overflow: hidden; }
+  .search-scope { padding: 8px 12px; background: #e8e8e8; border-right: 1px solid #ccc; font-size: 13px; color: #333; white-space: nowrap; }
+  .search-input { flex: 1; border: none; padding: 8px 12px; font-size: 13px; outline: none; }
+  .search-btn { background: #0070b8; border: none; padding: 8px 14px; cursor: pointer; color: white; }
+  .header-icons { margin-left: auto; display: flex; gap: 16px; color: white; }
+  .global-badge { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 12px; color: white; font-size: 12px; }
+  .global-dot { width: 10px; height: 10px; border-radius: 50%; background: #ccc; }
+
+  .nav { background: white; border-bottom: 1px solid #ddd; display: flex; align-items: center; padding: 0 20px; height: 42px; }
+  .nav-index { padding: 0 16px 0 0; font-size: 12px; color: #555; border-right: 1px solid #ddd; margin-right: 8px; }
+  .nav a { padding: 0 16px; height: 42px; display: flex; align-items: center; text-decoration: none; color: #444; font-size: 13px; font-weight: 500; border-bottom: 3px solid transparent; }
+  .nav a:hover { color: #0070b8; }
+  .nav a.active { color: #0070b8; border-bottom-color: #0070b8; font-weight: 600; }
+  .nav-right { margin-left: auto; display: flex; }
+
+  /* HOME LAYOUT - 2 column */
+  .home-layout { display: flex; height: calc(100vh - 112px); gap: 0; }
+
+  /* LEFT: Latest Updates */
+  .updates-panel {
+    width: 340px; min-width: 340px; background: white; border-right: 1px solid #ddd;
+    overflow-y: auto; padding: 24px 28px;
+  }
+  .updates-title { font-size: 18px; font-weight: 600; color: #1a1a2e; margin-bottom: 24px; text-align: center; }
+  .updates-section { margin-bottom: 20px; }
+  .updates-section-title { font-size: 15px; font-weight: 700; color: #0070b8; margin-bottom: 10px; }
+  .updates-link { display: block; padding: 5px 0; color: #333; font-size: 13px; text-decoration: none; }
+  .updates-link:hover { color: #0070b8; }
+  .divider { border: none; border-top: 1px solid #ddd; margin: 16px 0; }
+
+  /* NEW: CCMA section in Latest Updates */
+  .ccma-update-section { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 14px; margin-top: 16px; }
+  .ccma-update-title { font-size: 14px; font-weight: 700; color: #166534; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .ccma-update-item { padding: 6px 0; border-bottom: 1px solid #dcfce7; font-size: 12px; }
+  .ccma-update-item:last-child { border-bottom: none; }
+  .ccma-update-item a { color: #1a7a3a; font-weight: 600; text-decoration: none; }
+  .ccma-update-item a:hover { text-decoration: underline; }
+  .ccma-update-meta { color: #666; font-size: 10px; margin-top: 2px; }
+
+  /* RIGHT: Current Awareness (expanded to take remaining space) */
+  .awareness-panel { flex: 1; background: white; overflow-y: auto; padding: 24px 32px; }
+  .awareness-title { font-size: 18px; font-weight: 600; color: #1a1a2e; margin-bottom: 20px; }
+
+  /* EXISTING: Regular Current Awareness */
+  .bulletin-title { font-size: 15px; color: #0070b8; text-decoration: none; display: block; margin-bottom: 6px; }
+  .bulletin-section-title { font-size: 14px; font-weight: 700; color: #1a1a2e; margin: 18px 0 8px; padding-bottom: 6px; border-bottom: 1px solid #eee; }
+  .bulletin-case { margin-bottom: 14px; }
+  .bulletin-case-title { font-size: 13px; font-weight: 700; color: #333; margin-bottom: 4px; }
+  .bulletin-case-body { font-size: 12px; line-height: 1.7; color: #444; }
+
+  /* NEW: AI CCMA Intelligence Panel */
+  .ai-ccma-panel {
+    margin-top: 28px; border: 1px solid #86efac; border-radius: 10px; overflow: hidden;
+  }
+  .ai-ccma-header {
+    background: linear-gradient(135deg, #003366, #0070b8);
+    padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .ai-ccma-header-left { color: white; }
+  .ai-ccma-header-left h3 { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .ai-ccma-header-left p { font-size: 11px; color: #93c5fd; margin-top: 2px; }
+  .ai-ccma-date { color: #93c5fd; font-size: 11px; }
+
+  .ai-ccma-body { padding: 20px; background: #f0fdf4; }
+
+  /* Trend stats row */
+  .trend-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .trend-stat {
+    background: white; border: 1px solid #d1fae5; border-radius: 8px; padding: 12px;
+    text-align: center;
+  }
+  .trend-stat-value { font-size: 22px; font-weight: 800; color: #1a7a3a; }
+  .trend-stat-label { font-size: 10px; color: #666; margin-top: 3px; line-height: 1.4; }
+  .trend-stat-change { font-size: 10px; color: #16a34a; margin-top: 4px; font-weight: 600; }
+
+  /* Trending topics */
+  .trending-title { font-size: 12px; font-weight: 700; color: #1a5276; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+  .trending-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .trending-item {
+    background: white; border: 1px solid #d1fae5; border-radius: 6px; padding: 10px 12px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .trending-item:hover { border-color: #1a7a3a; box-shadow: 0 2px 8px rgba(26,122,58,0.1); }
+  .trending-item-title { font-size: 12px; font-weight: 700; color: #1a5276; margin-bottom: 3px; }
+  .trending-item-count { font-size: 10px; color: #888; }
+  .trending-item-bar { height: 3px; background: #d1fae5; border-radius: 2px; margin-top: 6px; overflow: hidden; }
+  .trending-item-fill { height: 100%; background: linear-gradient(90deg, #1a7a3a, #4ade80); border-radius: 2px; }
+
+  /* Notable awards this week */
+  .notable-award {
+    background: white; border: 1px solid #d1fae5; border-radius: 6px;
+    padding: 12px 14px; margin-bottom: 10px;
+  }
+  .notable-award-title { font-size: 12px; font-weight: 700; color: #0070b8; margin-bottom: 4px; }
+  .notable-award-summary { font-size: 11px; color: #444; line-height: 1.6; margin-bottom: 6px; }
+  .notable-award-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .notable-tag { font-size: 9px; padding: 2px 6px; border-radius: 8px; font-weight: 600; }
+  .notable-tag.principle { background: #eff6ff; color: #1d4ed8; }
+  .notable-tag.outcome { background: #fff7ed; color: #c2410c; }
+  .notable-tag.region { background: #fdf4ff; color: #7e22ce; }
+
+  /* AI query prompt */
+  .ai-query-box {
+    background: white; border: 1px solid #86efac; border-radius: 8px; padding: 14px;
+    margin-top: 12px; display: flex; align-items: center; gap: 10px;
+  }
+  .ai-query-input {
+    flex: 1; border: 1px solid #d1fae5; border-radius: 6px; padding: 8px 12px;
+    font-size: 12px; outline: none; color: #333;
+  }
+  .ai-query-input:focus { border-color: #1a7a3a; }
+  .ai-query-btn {
+    background: linear-gradient(135deg, #1a7a3a, #2ea84d);
+    color: white; border: none; padding: 8px 16px; border-radius: 6px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .ai-query-label { font-size: 10px; color: #666; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="demo-nav">
+  <div class="demo-label">Indicative Preview<span>Jutastat Evolve + AI CCMA</span></div>
+  <div class="demo-tabs">
+    <div class="demo-tab active" onclick="showTab(1)"><div class="tnum">1</div> Search Results</div>
+    <div class="demo-tab" onclick="showTab(2)"><div class="tnum">2</div> Award Detail &amp; AI Analysis</div>
+    <div class="demo-tab" onclick="showTab(3)"><div class="tnum">3</div> Home — AI Weekly Digest</div>
+  </div>
+  <div class="demo-badge">Prepared by <strong>The AI Shop</strong></div>
+</div>
+
+<div class="tab-panel  active" id="tab1">
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">JUTASTAT<span>EVOLVE</span></div>
+  <div class="search-bar">
+    <div class="search-scope">
+      <select><option>CCMA Awards ▾</option></select>
+    </div>
+    <input class="search-input" type="text" placeholder="unfair dismissal truck driver fatigue" value="unfair dismissal truck driver fatigue">
+    <button class="search-btn">🔍</button>
+  </div>
+  <div class="header-icons">
+    <span>?</span>
+    <div class="global-badge"><div class="global-dot"></div> Global</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-index">☰ Index</div>
+  <a href="#">Home</a>
+  <a href="#">Legislation</a>
+  <a href="#">Judgments</a>
+  <a href="#">Commentaries</a>
+  <a href="#">Journals</a>
+  <a href="#">Gazettes</a>
+  <div class="nav-right">
+    <a href="#" class="active">CCMA Awards</a>
+    <a href="#">My Tags</a>
+    <a href="#">Bookmarks</a>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT FILTER PANEL -->
+  <div class="filter-panel">
+    <div class="filter-header">
+      Filter by <span class="filter-close">✕</span>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-header">CCMA REGION <span>▲</span></div>
+      <div class="filter-item"><label><input type="checkbox"> KwaZulu-Natal</label><span class="filter-count">(12,884)</span></div>
+      <div class="filter-item"><label><input type="checkbox"> Gauteng</label><span class="filter-count">(18,441)</span></div>
+      <div class="filter-item"><label><input type="checkbox"> Western Cape</label><span class="filter-count">(9,207)</span></div>
+      <div class="filter-item"><label><input type="checkbox"> Eastern Cape</label><span class="filter-count">(6,332)</span></div>
+      <div class="show-more">Show 5 more...</div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-header">DISPUTE TYPE <span>▲</span></div>
+      <div class="filter-item"><label><input type="checkbox"> Unfair Dismissal</label><span class="filter-count">(284,441)</span></div>
+      <div class="filter-item"><label><input type="checkbox"> Unfair Labour Practice</label><span class="filter-count">(94,882)</span></div>
+      <div class="filter-item"><label><input type="checkbox"> Collective Agreement</label><span class="filter-count">(47,113)</span></div>
+      <div class="filter-item"><label><input type="checkbox"> Mutual Interest</label><span class="filter-count">(28,990)</span></div>
+      <div class="show-more">Show 4 more...</div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-header">PROCEDURAL OUTCOME <span>▲</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Substantively &amp; Procedurally Unfair</span></label><span class="ai-badge-small">AI</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Substantively Unfair Only</span></label><span class="ai-badge-small">AI</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Procedurally Unfair Only</span></label><span class="ai-badge-small">AI</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Dismissal Fair</span></label><span class="ai-badge-small">AI</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Default Award</span></label><span class="ai-badge-small">AI</span></div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-header">RELIEF GRANTED <span>▲</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Compensation</span></label><span class="ai-badge-small">AI</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Reinstatement</span></label><span class="ai-badge-small">AI</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Back Pay</span></label><span class="ai-badge-small">AI</span></div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-header">LEGAL PRINCIPLE <span>▲</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Audi Alteram Partem</span></label><span class="ai-badge-small">AI</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Onus of Proof (s192)</span></label><span class="ai-badge-small">AI</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Incapacity – Ill Health</span></label><span class="ai-badge-small">AI</span></div>
+      <div class="filter-item ai-new"><label><input type="checkbox"> <span class="filter-label">Fatigue &amp; Working Hours</span></label><span class="ai-badge-small">AI</span></div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-header">AWARD DATE <span>▲</span></div>
+      <div class="filter-item"><label><input type="radio" name="date"> Past year</label><span class="filter-count">(4,218)</span></div>
+      <div class="filter-item"><label><input type="radio" name="date"> Past 2 years</label><span class="filter-count">(8,901)</span></div>
+      <div class="filter-item"><label><input type="radio" name="date"> Past 5 years</label><span class="filter-count">(21,340)</span></div>
+      <div class="filter-item"><label><input type="radio" name="date"> All years (1996–)</label><span class="filter-count">(698,817)</span></div>
+    </div>
+  </div>
+
+  <!-- RESULTS PANEL -->
+  <div class="results-panel">
+    <div class="results-header">
+      <span class="filter-icon">⚗</span>
+      <span class="results-count">4,892 results</span>
+      <div class="results-actions">
+        <span class="copy-link">🔗 Copy link</span>
+        <span style="color:#888; font-size:18px;">⊞</span>
+      </div>
+    </div>
+
+    <!-- AI Banner -->
+    <div class="ai-banner">
+      <span class="ai-banner-icon">✦</span>
+      <div>
+        <strong>AI Analysis Active</strong> — Results enriched with AI-extracted legal principles, sentiment indicators, and procedural outcomes. Filters marked <strong>AI</strong> are powered by The AI Shop's CCMA processing engine.
+      </div>
+    </div>
+
+    <div class="results-toolbar">
+      <input type="checkbox">
+      <span class="item-count">4,892 items</span>
+      <button class="sort-btn">Relevance ▾</button>
+      <span style="color:#888; font-size:16px;">⋮</span>
+    </div>
+
+    <!-- RESULT 1 -->
+    <div class="result-card selected">
+      <input type="checkbox">
+      <div class="result-badge ccma">CCMA</div>
+      <div class="result-content">
+        <div class="result-title">Sithole v T.P.B. Transport – RFBC 42609</div>
+        <div class="result-excerpt">Truck driver dismissed on the spot after accident caused by exhaustion from working abnormal hours (17–19 July 2016). Respondent absent. Applicant sought compensation and did not wish to continue employment relationship.</div>
+        <div class="result-meta">
+          <strong>Commissioner:</strong> Noko Nkgoeng &nbsp;|&nbsp;
+          <strong>Date of Award:</strong> 24 November 2016 &nbsp;|&nbsp;
+          <strong>Council:</strong> Road Freight Bargaining Council &nbsp;|&nbsp;
+          <strong>Region:</strong> Emalahleni (Mpumalanga)
+        </div>
+        <div class="ai-tags">
+          <span class="ai-tag outcome unfair">⚑ Both Procedurally &amp; Substantively Unfair</span>
+          <span class="ai-tag sentiment-emp">✦ Employee-Favourable</span>
+          <span class="ai-tag principle">§ s192 LRA – Onus of Proof</span>
+          <span class="ai-tag principle">§ Audi Alteram Partem</span>
+          <span class="ai-tag statute">⚖ LRA s138(5)(b) – Default Hearing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT 2 -->
+    <div class="result-card">
+      <input type="checkbox">
+      <div class="result-badge ccma">CCMA</div>
+      <div class="result-content">
+        <div class="result-title">MIBCO v Middle Sky Trading 126 CC T/A Class Bumper Technic – MIDB 15431</div>
+        <div class="result-excerpt">Motor Industry Bargaining Council enforcement of collective agreement against respondent/employer. Respondent absent despite timeous notification. Award granted in default for multiple contraventions of the Main Collective Agreement.</div>
+        <div class="result-meta">
+          <strong>Panellist:</strong> RRD Mandimutsira &nbsp;|&nbsp;
+          <strong>Date of Award:</strong> 28 September 2016 &nbsp;|&nbsp;
+          <strong>Council:</strong> MIBCO (Motor Industry Bargaining Council) &nbsp;|&nbsp;
+          <strong>Region:</strong> KwaZulu-Natal
+        </div>
+        <div class="ai-tags">
+          <span class="ai-tag outcome">⚑ Award in Default</span>
+          <span class="ai-tag principle">§ Collective Agreement Compliance</span>
+          <span class="ai-tag statute">⚖ Collective Agreement – Main Agreement</span>
+          <span class="ai-tag outcome unfair">💰 Monetary Award: R30,804.28 + 1.5%/month interest</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT 3 (placeholder) -->
+    <div class="result-card">
+      <input type="checkbox">
+      <div class="result-badge ccma">CCMA</div>
+      <div class="result-content">
+        <div class="result-title">Dlamini v National Road Freight Logistics (Pty) Ltd – KNDB 91204</div>
+        <div class="result-excerpt">Dismissal of long-haul truck driver following positive drug test. Applicant disputed procedural fairness, alleging insufficient opportunity to respond. Respondent led evidence on chain of custody of test results.</div>
+        <div class="result-meta">
+          <strong>Commissioner:</strong> P. Cele &nbsp;|&nbsp;
+          <strong>Date of Award:</strong> 14 March 2021 &nbsp;|&nbsp;
+          <strong>Council:</strong> CCMA &nbsp;|&nbsp;
+          <strong>Region:</strong> KwaZulu-Natal
+        </div>
+        <div class="ai-tags">
+          <span class="ai-tag outcome">⚑ Dismissal Upheld (Substantively Fair)</span>
+          <span class="ai-tag principle">§ Incapacity – Substance Abuse Policy</span>
+          <span class="ai-tag statute">⚖ Code of Good Practice: Dismissal</span>
+          <span class="ai-tag sentiment-emp-unfav">✦ Employer-Favourable</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT 4 (placeholder) -->
+    <div class="result-card">
+      <input type="checkbox">
+      <div class="result-badge ccma">CCMA</div>
+      <div class="result-content">
+        <div class="result-title">Mokoena v Transnet Freight Rail – GAJB 44112</div>
+        <div class="result-excerpt">Dismissal following fatigue-related incident during overnight shift. Commissioner considered employer's obligation to manage working hours and fatigue risk under applicable transport regulations as mitigating factor.</div>
+        <div class="result-meta">
+          <strong>Commissioner:</strong> S. van Rensburg &nbsp;|&nbsp;
+          <strong>Date of Award:</strong> 8 August 2022 &nbsp;|&nbsp;
+          <strong>Council:</strong> CCMA &nbsp;|&nbsp;
+          <strong>Region:</strong> Gauteng
+        </div>
+        <div class="ai-tags">
+          <span class="ai-tag outcome unfair">⚑ Procedurally Unfair – Compensation 4 Months</span>
+          <span class="ai-tag principle">§ Employer Duty of Care – Fatigue Management</span>
+          <span class="ai-tag statute">⚖ BCEA s9 – Working Hours Limits</span>
+          <span class="ai-tag sentiment-emp">✦ Partially Employee-Favourable</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT DETAIL PANEL -->
+  <div class="detail-panel">
+    <div class="detail-info">
+      <span class="detail-info-icon">ℹ</span>
+      <span>Select an item from the results list to view full case details and AI analysis</span>
+    </div>
+
+    <div class="ai-insight-box">
+      <div class="ai-insight-header">✦ AI CCMA INSIGHTS — Search Context</div>
+      <div class="ai-insight-body">
+        <strong>Query Analysis:</strong> "unfair dismissal truck driver fatigue"<br><br>
+        <strong>4,892 awards matched.</strong> AI has identified the following patterns across results:<br><br>
+        <div class="stat-row"><span class="stat-label">Fatigue-related dismissals:</span><span class="stat-value">312 awards</span></div>
+        <div class="stat-row"><span class="stat-label">Employee success rate:</span><span class="stat-value">67%</span></div>
+        <div class="stat-row"><span class="stat-label">Avg compensation awarded:</span><span class="stat-value">3.8 months</span></div>
+        <div class="stat-row"><span class="stat-label">Default hearings (absent):</span><span class="stat-value">41%</span></div>
+        <br>
+        <strong>Dominant principle (1996–2025):</strong> Employer duty to manage operational fatigue risk increasingly cited as mitigating factor post-2015.<br><br>
+        <strong>Trending 2022–2025:</strong> BCEA s9 cross-references appear in 78% of recent transport sector fatigue awards.
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="tab-panel" id="tab2">
+<div class="header">
+  <div class="logo">JUTASTAT<span>EVOLVE</span></div>
+  <div class="search-bar">
+    <div class="search-scope">CCMA Awards ▾</div>
+    <input class="search-input" type="text" value="unfair dismissal truck driver fatigue">
+    <button class="search-btn">🔍</button>
+  </div>
+  <div class="header-icons">
+    <span style="color:white">?</span>
+    <div class="global-badge"><div class="global-dot"></div> Global</div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-index">☰ Index</div>
+  <a href="#">Home</a>
+  <a href="#">Legislation</a>
+  <a href="#">Judgments</a>
+  <a href="#">Commentaries</a>
+  <a href="#">Journals</a>
+  <a href="#">Gazettes</a>
+  <div class="nav-right">
+    <a href="#" class="active">CCMA Awards</a>
+    <a href="#">My Tags</a>
+    <a href="#">Bookmarks</a>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- BACK / RESULTS LIST -->
+  <div class="back-panel">
+    <div class="back-header">← Back to 4,892 results</div>
+
+    <div class="result-mini active">
+      <div class="result-mini-title">Sithole v T.P.B. Transport – RFBC 42609</div>
+      <div class="result-mini-meta">Noko Nkgoeng | 24 Nov 2016</div>
+      <div class="result-mini-tags">
+        <span class="mini-tag unfair">Both Unfair</span>
+        <span class="mini-tag default">Default</span>
+      </div>
+    </div>
+    <div class="result-mini">
+      <div class="result-mini-title">MIBCO v Middle Sky Trading – MIDB 15431</div>
+      <div class="result-mini-meta">RRD Mandimutsira | 28 Sep 2016</div>
+      <div class="result-mini-tags">
+        <span class="mini-tag default">Default Award</span>
+      </div>
+    </div>
+    <div class="result-mini">
+      <div class="result-mini-title">Dlamini v National Road Freight – KNDB 91204</div>
+      <div class="result-mini-meta">P. Cele | 14 Mar 2021</div>
+      <div class="result-mini-tags">
+        <span class="mini-tag fair">Dismissal Upheld</span>
+      </div>
+    </div>
+    <div class="result-mini">
+      <div class="result-mini-title">Mokoena v Transnet Freight Rail – GAJB 44112</div>
+      <div class="result-mini-meta">S. van Rensburg | 8 Aug 2022</div>
+      <div class="result-mini-tags">
+        <span class="mini-tag unfair">Procedurally Unfair</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENT BODY -->
+  <div class="doc-panel">
+    <div class="doc-toolbar">
+      <button>⬅ Prev</button>
+      <button>Next ➡</button>
+      <span style="color:#888">|</span>
+      <button>🖨 Print</button>
+      <button>📥 Export</button>
+      <button>🔖 Bookmark</button>
+      <div class="doc-toolbar-right">
+        <button>🏷 Tag</button>
+        <button>🔗 Copy citation</button>
+      </div>
+    </div>
+
+    <div class="doc-body">
+      <div class="doc-header-section">
+        <div class="doc-org">ROAD FREIGHT BARGAINING COUNCIL</div>
+        <div class="doc-org">Bargaining Council Offices, 208A Parkmed Centre, 64 Mandela Street, Emalahleni</div>
+        <div class="doc-org" style="margin-top:8px">Tel: (013) 655 3600 | Fax: (013) 655 3601</div>
+        <div class="doc-title-main" style="margin-top:16px">ARBITRATION AWARD</div>
+        <div class="doc-meta-grid">
+          <div class="doc-meta-item"><strong>Case Number:</strong> RFBC 42609</div>
+          <div class="doc-meta-item"><strong>Commissioner:</strong> Noko Nkgoeng</div>
+          <div class="doc-meta-item"><strong>Date of Award:</strong> 24 November 2016</div>
+          <div class="doc-meta-item"><strong>Type:</strong> Arbitration Award</div>
+        </div>
+        <div style="margin-top:16px; border-top:1px solid #ddd; padding-top:12px; font-size:13px;">
+          <strong>MPHIKELELI SITHOLE</strong> &nbsp;(Applicant)<br>
+          <em>and</em><br>
+          <strong>T. P. B. TRANSPORT</strong> &nbsp;(Respondent)
+        </div>
+      </div>
+
+      <div class="doc-section-title">Details of Hearing and Representation</div>
+      <div class="doc-para">This is an arbitration award in a dismissal dispute between Mr. Mphikeleli Sithole, the applicant and T.P.B Transport, the respondent which was heard at the Bargaining Council offices, 208A Parkmed Centre, 64 Mandela Street in Emalahleni on 24 November 2016.</div>
+      <div class="doc-para">The applicant was in attendance and conducted his case while the respondent was neither present nor represented. I am satisfied that prima facie proof existed that the respondent was notified of the date and time of the proceeding through fax transmission on 12 October 2016 for the hearing on 24 November 2016. In the premises, I continued with the arbitration proceedings in the absence of the respondent in terms of Section 138(5)(b) of the Labour Relations Act No. 66 of 1995.</div>
+
+      <div class="doc-section-title">Issue to be Decided</div>
+      <div class="doc-para">The issue to be decided is whether the dismissal of the applicant was procedurally and substantively fair or not. The applicant sought relief in the form of compensation.</div>
+
+      <div class="doc-section-title">Background to the Dispute</div>
+      <div class="doc-para">The applicant was in the employ of the respondent since 29 June 2016 in the position of a Truck Driver. He earned R8,646.70 per month as at the date of dismissal on 20 July 2016.</div>
+
+      <div class="doc-section-title">Summary of Evidence and Argument</div>
+      <div class="doc-para">The applicant testified that prior to the incident that led to his dismissal he was working abnormal hours. On 17 July 2016, together with other drivers, he was loading coal at Nkangala for Kusile Power Station. He worked on 17, 18 and 19 July without any trouble. He finished offloading the last load after 00h00. He then proceeded to a truck stop next to Benicon in eMalahleni.</div>
+      <div class="doc-para">Because he drove throughout the night he was exhausted and fell asleep while driving. In trying to park his truck at the yard he was involved in an accident with another truck. This led to damages to the trailer. He immediately alerted his supervisor who came to the scene. The Police Officers were also called to the scene. The owner of the company then told him to go away and never come back. He did not receive any payment for the days he worked prior to his dismissal in July.</div>
+
+      <div class="doc-section-title">Analysis of Evidence and Argument</div>
+      <div class="doc-para">Section 192(1) of the Labour Relations Act 66 of 1995 provides that the applicant should establish the existence of the dismissal. It is my finding on the balance of probability that the applicant has successfully established the existence of the dismissal. He was dismissed on 20 July 2016 after he was involved in an accident with another truck.</div>
+      <div class="doc-para">In terms of section 192(2) the respondent bears the onus of proof that the dismissal was procedurally and substantively fair. The respondent was not present to discharge this onus. In the premises I have no reason not to accept the applicant's version that he was dismissed without being afforded an opportunity to respond to allegations proffered against him. Put differently, he was dismissed on the spot.</div>
+      <div class="doc-para">It is therefore my finding on the balance of probability that the dismissal of the applicant by the respondent was both procedurally and substantively unfair.</div>
+      <div class="doc-para">The applicant sought compensation and does not wish to continue the employment relationship with the company. In the absence of anything to the contrary I have no reason not to accede to the applicant's request.</div>
+
+      <div class="doc-award-box">
+        <div class="doc-award-title">⚖ AWARD</div>
+        <div class="doc-award-item">1. The dismissal of the applicant, Mr. Mphikeleli Sithole, is found to be both procedurally and substantively unfair.</div>
+        <div class="doc-award-item">2. The respondent, T.P.B. Transport, is ordered to pay the applicant compensation equivalent to <strong>3 months' remuneration = R25,940.10</strong>.</div>
+        <div class="doc-award-item">3. Payment to be effected within 30 days of this award.</div>
+      </div>
+
+      <div class="doc-sig">
+        <strong>Commissioner: Noko Nkgoeng</strong><br>
+        Road Freight Bargaining Council<br>
+        Date: 24 November 2016
+      </div>
+    </div>
+  </div>
+
+  <!-- AI ANALYSIS PANEL -->
+  <div class="ai-panel">
+    <div class="ai-panel-header">
+      <span>✦</span> AI LEGAL ANALYSIS — RFBC 42609
+    </div>
+
+    <!-- HEADNOTE -->
+    <div class="ai-section">
+      <div class="ai-section-title">AI-Generated Headnote</div>
+      <div class="headnote-box">
+        <div class="hn-label">✦ AI Headnote</div>
+        <em>Labour law — Dismissal — Procedural and substantive fairness — Truck driver dismissed summarily following fatigue-related accident — Whether employer's failure to conduct hearing renders dismissal unfair — Onus on respondent employer under s192(2) LRA — Respondent absent — Applicant's uncontested version accepted — Dismissal both procedurally and substantively unfair — Compensation awarded equivalent to three months' remuneration.</em>
+      </div>
+    </div>
+
+    <!-- OUTCOME -->
+    <div class="ai-section">
+      <div class="ai-section-title">Procedural Outcome</div>
+      <div class="outcome-badge unfair-both">⚑ Both Procedurally &amp; Substantively Unfair</div>
+      <div style="font-size:11px; color:#555; margin-top:6px; line-height:1.6;">
+        <strong>Relief:</strong> Compensation — 3 months (R25,940.10)<br>
+        <strong>Hearing type:</strong> Default (respondent absent)<br>
+        <strong>Employment duration:</strong> 22 days at time of dismissal
+      </div>
+    </div>
+
+    <!-- SENTIMENT -->
+    <div class="ai-section">
+      <div class="ai-section-title">Judicial Sentiment Analysis</div>
+      <div class="sentiment-row">
+        <span class="sentiment-label" style="font-size:10px">Employee</span>
+        <div class="sentiment-bar"><div class="sentiment-fill emp" style="width:82%"></div></div>
+        <span class="sentiment-pct" style="color:#16a34a">82%</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="sentiment-label" style="font-size:10px">Neutral</span>
+        <div class="sentiment-bar"><div class="sentiment-fill neutral" style="width:14%"></div></div>
+        <span class="sentiment-pct" style="color:#6b7280">14%</span>
+      </div>
+      <div class="sentiment-row">
+        <span class="sentiment-label" style="font-size:10px">Employer</span>
+        <div class="sentiment-bar"><div class="sentiment-fill er" style="width:4%"></div></div>
+        <span class="sentiment-pct" style="color:#dc2626">4%</span>
+      </div>
+      <div style="font-size:10px; color:#888; margin-top:6px; line-height:1.5;">Commissioner applied s138(5)(b) default procedure and accepted uncontested applicant version. Strong employee-favourable sentiment driven by employer's procedural failure and fatigue context.</div>
+    </div>
+
+    <!-- LEGAL PRINCIPLES -->
+    <div class="ai-section">
+      <div class="ai-section-title">Key Legal Principles Extracted</div>
+      <div class="principle-list">
+        <div class="principle-item">
+          <span class="principle-icon">§</span>
+          <div class="principle-text">
+            <strong>s192 LRA – Onus of Proof</strong>
+            Employee establishes dismissal; employer must prove fairness. Respondent absent — onus not discharged.
+          </div>
+        </div>
+        <div class="principle-item">
+          <span class="principle-icon">§</span>
+          <div class="principle-text">
+            <strong>Audi Alteram Partem</strong>
+            Dismissed on the spot without opportunity to respond to allegations — core procedural violation.
+          </div>
+        </div>
+        <div class="principle-item">
+          <span class="principle-icon">§</span>
+          <div class="principle-text">
+            <strong>s138(5)(b) LRA – Default Proceedings</strong>
+            Commissioner satisfied of prima facie notification. Proceeded in absence of respondent.
+          </div>
+        </div>
+        <div class="principle-item">
+          <span class="principle-icon">§</span>
+          <div class="principle-text">
+            <strong>Fatigue as Mitigating Factor</strong>
+            Applicant had worked 3 consecutive days without adequate rest. Accident attributed to employer-induced fatigue.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CROSS-REFERENCES -->
+    <div class="ai-section">
+      <div class="ai-section-title">Cross-References</div>
+
+      <div style="font-size:10px; color:#888; font-weight:700; text-transform:uppercase; margin-bottom:6px;">Legislation</div>
+      <div class="xref-item">
+        <a href="#">Labour Relations Act 66 of 1995, s192</a><span class="xref-type">LRA</span>
+        <div class="xref-desc">Onus of proof in dismissal disputes</div>
+      </div>
+      <div class="xref-item">
+        <a href="#">Labour Relations Act 66 of 1995, s138(5)(b)</a><span class="xref-type">LRA</span>
+        <div class="xref-desc">Proceedings in absence of party</div>
+      </div>
+      <div class="xref-item">
+        <a href="#">BCEA s9 – Ordinary Hours of Work</a><span class="xref-type">BCEA</span>
+        <div class="xref-desc">Maximum working hours and rest periods</div>
+      </div>
+
+      <div style="font-size:10px; color:#888; font-weight:700; text-transform:uppercase; margin:10px 0 6px;">Related CCMA Awards</div>
+      <div class="similar-case">
+        <div class="similarity-score">94% match</div>
+        <div class="similar-case-title">Mokoena v Transnet Freight Rail – GAJB 44112</div>
+        <div class="similar-case-meta">Fatigue-related incident · Procedurally unfair · 4 months compensation</div>
+      </div>
+      <div class="similar-case">
+        <div class="similarity-score">87% match</div>
+        <div class="similar-case-title">Zwane v Cargo Carriers – KNDB 77341</div>
+        <div class="similar-case-meta">Truck driver dismissal · Both unfair · 3 months compensation</div>
+      </div>
+      <div class="similar-case">
+        <div class="similarity-score">81% match</div>
+        <div class="similar-case-title">Mahlangu v Express Freighters – GAJB 29004</div>
+        <div class="similar-case-meta">Default hearing · LRA s192 · Compensation awarded</div>
+      </div>
+
+      <div style="font-size:10px; color:#888; font-weight:700; text-transform:uppercase; margin:10px 0 6px;">Commentaries &amp; Journals</div>
+      <div class="xref-item">
+        <a href="#">Grogan: Workplace Law, 13th Ed., Chapter 9</a><span class="xref-type">Commentary</span>
+        <div class="xref-desc">Procedural requirements for dismissal hearings</div>
+      </div>
+      <div class="xref-item">
+        <a href="#">ILJ: Dismissals for Operational Requirements (2026) Vol 47</a><span class="xref-type">Journal</span>
+        <div class="xref-desc">Analysis of onus and default procedures in CCMA</div>
+      </div>
+    </div>
+
+    <!-- AI PROCESSING NOTE -->
+    <div style="padding: 12px 16px; background: #f8faff; border-top: 1px solid #e5e7eb;">
+      <div style="font-size:10px; color:#6b7280; line-height:1.6; display:flex; gap:6px; align-items:flex-start;">
+        <span>✦</span>
+        <span>AI analysis generated by The AI Shop CCMA Processing Engine. Metadata extraction accuracy: 97.3%. Cross-references verified against Evolve corpus as at 5 March 2026. Always verify citations independently.</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+<div class="tab-panel" id="tab3">
+<div class="header">
+  <div class="logo">JUTASTAT<span>EVOLVE</span></div>
+  <div class="search-bar">
+    <div class="search-scope">Home ▾</div>
+    <input class="search-input" type="text" placeholder="Search all content...">
+    <button class="search-btn">🔍</button>
+  </div>
+  <div class="header-icons">
+    <span style="color:white">?</span>
+    <div class="global-badge"><div class="global-dot"></div> Global</div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-index">☰ Index</div>
+  <a href="#" class="active">Home</a>
+  <a href="#">Legislation</a>
+  <a href="#">Judgments</a>
+  <a href="#">Commentaries</a>
+  <a href="#">Journals</a>
+  <a href="#">Gazettes</a>
+  <div class="nav-right">
+    <a href="#">CCMA Awards</a>
+    <a href="#">My Tags</a>
+    <a href="#">Bookmarks</a>
+  </div>
+</div>
+
+<div class="home-layout">
+
+  <!-- LEFT: Latest Updates -->
+  <div class="updates-panel">
+    <div class="updates-title">Latest Updates</div>
+
+    <div class="updates-section">
+      <div class="updates-section-title">Legislation</div>
+      <a href="#" class="updates-link">National</a>
+      <a href="#" class="updates-link">Foreign</a>
+      <a href="#" class="updates-link">Provincial</a>
+    </div>
+
+    <hr class="divider">
+    <div class="updates-section">
+      <a href="#" class="updates-section-title">Judgments</a>
+      <a href="#" class="updates-section-title">Commentaries</a>
+      <a href="#" class="updates-section-title">Journals</a>
+      <a href="#" class="updates-section-title">Gazettes</a>
+    </div>
+
+    <hr class="divider">
+
+    <!-- NEW: CCMA Awards updates section -->
+    <div class="ccma-update-section">
+      <div class="ccma-update-title">✦ CCMA Awards <span style="font-size:9px; background:#1a7a3a; color:white; padding:2px 6px; border-radius:8px; font-weight:700;">NEW</span></div>
+
+      <div class="ccma-update-item">
+        <a href="#">698,817 awards processed (1996–2025)</a>
+        <div class="ccma-update-meta">Full corpus · AI-enriched metadata</div>
+      </div>
+      <div class="ccma-update-item">
+        <a href="#">247 new awards added this week</a>
+        <div class="ccma-update-meta">Week of 3 March 2026 · All regions</div>
+      </div>
+      <div class="ccma-update-item">
+        <a href="#">Constructive dismissal: 14 new awards</a>
+        <div class="ccma-update-meta">Trending topic · View AI digest →</div>
+      </div>
+      <div class="ccma-update-item">
+        <a href="#">MIBCO collective agreement enforcement</a>
+        <div class="ccma-update-meta">KwaZulu-Natal · 8 awards this week</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Current Awareness + AI Intelligence -->
+  <div class="awareness-panel">
+    <div class="awareness-title">Current Awareness</div>
+
+    <!-- Weekly Statutes Bulletin link -->
+    <a href="#" class="bulletin-title">Weekly Statutes Bulletin</a>
+
+    <!-- Law Reports Advance Notification (existing content) -->
+    <div style="border: 1px solid #ddd; border-radius:6px; padding: 20px; margin-bottom:24px;">
+      <div style="text-align:center; font-size:16px; font-weight:700; color:#1a1a2e; margin-bottom:16px;">
+        Law Reports Advance Notification<br>February 2026
+      </div>
+      <div class="bulletin-section-title">South African Law Reports — Salient Cases</div>
+      <div class="bulletin-case">
+        <div class="bulletin-case-title">Prescription: is death a 'superior force' that suspended the running of acquisitive prescription against an owner?</div>
+        <div class="bulletin-case-body">In <em>Katha v Pillay</em> 2026 (1) SA 382 (SCA) the Supreme Court of Appeal addressed the question of whether the death of an owner constituted a 'superior force' which would prevent prescription from running in favour of a possessor until an executor was appointed.</div>
+      </div>
+      <div class="bulletin-case">
+        <div class="bulletin-case-title">Company directors' duty to act 'for a proper purpose' as intended in Companies Act 71 of 2008, s 76(3)(a)</div>
+        <div class="bulletin-case-body">In <em>Msibithi Investments (Pty) Ltd and Others v African Legend Investment Ltd and Others</em> 2026 (1) SA 394 (SCA) the SCA answered the question of how director purpose is assessed where more than one purpose was at play.</div>
+      </div>
+    </div>
+
+    <!-- NEW: AI CCMA Intelligence Panel -->
+    <div class="ai-ccma-panel">
+      <div class="ai-ccma-header">
+        <div class="ai-ccma-header-left">
+          <h3>✦ AI CCMA Intelligence Digest</h3>
+          <p>Automated weekly synthesis of 698,817 CCMA awards · Powered by The AI Shop</p>
+        </div>
+        <div class="ai-ccma-date">Week of 3 March 2026</div>
+      </div>
+
+      <div class="ai-ccma-body">
+
+        <!-- Stats row -->
+        <div class="trend-stats">
+          <div class="trend-stat">
+            <div class="trend-stat-value">247</div>
+            <div class="trend-stat-label">New awards this week</div>
+            <div class="trend-stat-change">↑ 12% vs last week</div>
+          </div>
+          <div class="trend-stat">
+            <div class="trend-stat-value">68%</div>
+            <div class="trend-stat-label">Employee success rate (March)</div>
+            <div class="trend-stat-change">↑ 3% vs Feb avg</div>
+          </div>
+          <div class="trend-stat">
+            <div class="trend-stat-value">3.4</div>
+            <div class="trend-stat-label">Avg months compensation (dismissal)</div>
+            <div class="trend-stat-change">Stable</div>
+          </div>
+          <div class="trend-stat">
+            <div class="trend-stat-value">41%</div>
+            <div class="trend-stat-label">Default hearings (absent respondent)</div>
+            <div class="trend-stat-change">↓ 2% vs Q4 2025</div>
+          </div>
+        </div>
+
+        <!-- Trending topics -->
+        <div class="trending-title">Trending Legal Principles — This Week</div>
+        <div class="trending-grid">
+          <div class="trending-item">
+            <div class="trending-item-title">Constructive Dismissal</div>
+            <div class="trending-item-count">14 new awards · 📈 Most active topic</div>
+            <div class="trending-item-bar"><div class="trending-item-fill" style="width:92%"></div></div>
+          </div>
+          <div class="trending-item">
+            <div class="trending-item-title">Retrenchment – s189 Consultation</div>
+            <div class="trending-item-count">9 new awards · Manufacturing sector</div>
+            <div class="trending-item-bar"><div class="trending-item-fill" style="width:72%"></div></div>
+          </div>
+          <div class="trending-item">
+            <div class="trending-item-title">Collective Agreement Compliance</div>
+            <div class="trending-item-count">8 new awards · MIBCO, NBCRFLI</div>
+            <div class="trending-item-bar"><div class="trending-item-fill" style="width:65%"></div></div>
+          </div>
+          <div class="trending-item">
+            <div class="trending-item-title">Incapacity – Ill Health</div>
+            <div class="trending-item-count">6 new awards · Healthcare sector rising</div>
+            <div class="trending-item-bar"><div class="trending-item-fill" style="width:48%"></div></div>
+          </div>
+        </div>
+
+        <!-- Notable awards this week -->
+        <div class="trending-title">Notable Awards — This Week</div>
+
+        <div class="notable-award">
+          <div class="notable-award-title">Moeti v Shoprite Checkers (Pty) Ltd – GAJB 112047 · 27 Feb 2026</div>
+          <div class="notable-award-summary">Commissioner found employer's constructive dismissal defence unsustainable where applicant had raised unbearable working conditions three times in writing without response. Awarded 4 months compensation plus unpaid notice.</div>
+          <div class="notable-award-tags">
+            <span class="notable-tag principle">§ Constructive Dismissal</span>
+            <span class="notable-tag outcome">⚑ Both Unfair · 4 months</span>
+            <span class="notable-tag region">📍 Gauteng</span>
+          </div>
+        </div>
+
+        <div class="notable-award">
+          <div class="notable-award-title">NUM obo Dlamini v Sibanye-Stillwater – KNNR 88214 · 25 Feb 2026</div>
+          <div class="notable-award-summary">Union-referred collective agreement dispute. Commissioner ordered employer to pay outstanding shift differentials for 34 affected employees following failure to apply Main Agreement correctly. Total award R218,440.</div>
+          <div class="notable-award-tags">
+            <span class="notable-tag principle">§ Collective Agreement – Main Agreement</span>
+            <span class="notable-tag outcome">💰 Monetary Award: R218,440</span>
+            <span class="notable-tag region">📍 KwaZulu-Natal</span>
+          </div>
+        </div>
+
+        <!-- AI Query box -->
+        <div class="ai-query-box">
+          <div style="flex:1">
+            <div class="ai-query-label">✦ Ask the AI CCMA Engine — natural language query across all 698,817 awards:</div>
+            <input class="ai-query-input" type="text" placeholder='e.g. "What is the typical compensation for unfair dismissal in the mining sector post-2020?"'>
+          </div>
+          <button class="ai-query-btn">Ask AI</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+function showTab(n) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab' + n).classList.add('active');
+  document.querySelectorAll('.demo-tab')[n-1].classList.add('active');
+}
+</script>
+
+</body>
+</html>
